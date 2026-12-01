@@ -1,0 +1,605 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102f49">
+  <title>HealthGuard | Doctor Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="doctor-dashboard.css">
+  <script src="doctor-dashboard.js" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <a href="#" class="brand">
+        <span class="brand-icon">H+</span>
+        <span>health<span>guard</span></span>
+      </a>
+
+      <p class="sidebar-label">DOCTOR WORKSPACE</p>
+
+      <nav class="side-nav">
+        <button class="nav-item active" data-section="overview">
+          <span class="nav-icon">▦</span>
+          Overview
+        </button>
+
+        <button class="nav-item" data-section="documents">
+          <span class="nav-icon">▤</span>
+          Document Verification
+          <span class="nav-count" id="pendingNavCount">0</span>
+        </button>
+
+        <button class="nav-item" data-section="complaints">
+          <span class="nav-icon">⚑</span>
+          Patient Complaints
+        </button>
+
+        <button class="nav-item" data-section="analytics">
+          <span class="nav-icon">▥</span>
+          Analytics
+        </button>
+
+        <button class="nav-item" data-section="profile">
+          <span class="nav-icon">♙</span>
+          Doctor Profile
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-symbol">?</div>
+          <strong>Need assistance?</strong>
+          <p>Contact the HealthGuard support team for help.</p>
+          <button type="button" data-go="profile">View account →</button>
+        </div>
+
+        <button class="logout-button" id="logoutButton">
+          <span>↪</span> Sign Out
+        </button>
+
+        <div class="sidebar-footer">
+          HEALTHGUARD INTELLIGENCE SYSTEM
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+
+          <div>
+            <div class="breadcrumb">HealthGuard <span>/</span> Doctor Portal</div>
+            <h1 id="pageTitle">Doctor Overview</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="online-indicator">
+            <span></span> Online
+          </div>
+
+          <div class="doctor-avatar" id="topAvatar">D</div>
+
+          <div class="doctor-details">
+            <strong id="topDoctorName">Doctor</strong>
+            <small>Medical Professional</small>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-area">
+
+        <!-- OVERVIEW -->
+        <section class="page-section active" id="section-overview">
+
+          <div class="welcome-banner">
+            <div>
+              <div class="welcome-tag">DOCTOR WORKSPACE</div>
+              <h2>Welcome back, <span id="welcomeDoctorName">Doctor</span></h2>
+              <p>Review patient documents, manage safety reports and support better healthcare decisions.</p>
+            </div>
+            <div class="welcome-art">H+</div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-top">
+                Total Documents
+                <span class="stat-icon teal">▤</span>
+              </div>
+              <strong id="totalDocuments">0</strong>
+              <small>Patient submissions</small>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-top">
+                Pending Reviews
+                <span class="stat-icon amber">◷</span>
+              </div>
+              <strong id="pendingDocuments">0</strong>
+              <small>Awaiting verification</small>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-top">
+                Verified Documents
+                <span class="stat-icon green">✓</span>
+              </div>
+              <strong id="verifiedDocuments">0</strong>
+              <small>Successfully verified</small>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-top">
+                Patient Complaints
+                <span class="stat-icon blue">⚑</span>
+              </div>
+              <strong id="totalComplaints">0</strong>
+              <small>Reports received</small>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+
+            <div class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Quick Actions</h3>
+                  <p>Access your daily activities</p>
+                </div>
+              </div>
+
+              <div class="quick-actions">
+                <button class="quick-action" data-go="documents">
+                  <span class="quick-icon teal">▤</span>
+                  <span>
+                    <strong>Verify Documents</strong>
+                    <small>Review patient identity documents</small>
+                  </span>
+                  <b>→</b>
+                </button>
+
+                <button class="quick-action" data-go="complaints">
+                  <span class="quick-icon amber">⚑</span>
+                  <span>
+                    <strong>Manage Complaints</strong>
+                    <small>Review patient safety reports</small>
+                  </span>
+                  <b>→</b>
+                </button>
+
+                <button class="quick-action" data-go="analytics">
+                  <span class="quick-icon blue">▥</span>
+                  <span>
+                    <strong>View Analytics</strong>
+                    <small>Check dashboard statistics</small>
+                  </span>
+                  <b>→</b>
+                </button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Recent Documents</h3>
+                  <p>Latest patient submissions</p>
+                </div>
+                <button class="text-button" data-go="documents">View all →</button>
+              </div>
+
+              <div id="recentDocuments" class="recent-list">
+                <div class="empty-state">Loading documents...</div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="panel safety-note">
+            <span class="safety-note-icon">✓</span>
+            <div>
+              <strong>Patient Safety First</strong>
+              <p>Carefully review uploaded documents and patient reports. Verify information before making decisions.</p>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- DOCUMENT VERIFICATION -->
+        <section class="page-section" id="section-documents">
+
+          <div class="section-intro">
+            <div class="section-kicker">IDENTITY MANAGEMENT</div>
+            <h2>Document Verification</h2>
+            <p>Review patient-submitted identity documents and update their verification status.</p>
+          </div>
+
+          <div class="filter-panel panel">
+            <div class="filter-group">
+              <label for="documentStatusFilter">Verification Status</label>
+              <select id="documentStatusFilter">
+                <option value="all">All Documents</option>
+                <option value="Pending">Pending</option>
+                <option value="Verified">Verified</option>
+                <option value="Rejected">Rejected</option>
+                <option value="More Information Required">More Information Required</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="documentTypeFilter">Document Type</label>
+              <select id="documentTypeFilter">
+                <option value="all">All Types</option>
+                <option value="Aadhaar Card">Aadhaar Card</option>
+                <option value="PAN Card">PAN Card</option>
+                <option value="Driving Licence">Driving Licence</option>
+                <option value="Voter ID">Voter ID</option>
+              </select>
+            </div>
+
+            <button class="outline-button" id="refreshDocuments">↻ Refresh</button>
+          </div>
+
+          <div class="panel table-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Patient Documents</h3>
+                <p>All documents available for your review</p>
+              </div>
+              <span class="result-count" id="documentResultCount">0 records</span>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>DOCUMENT</th>
+                    <th>FILE NAME</th>
+                    <th>UPLOAD DATE</th>
+                    <th>STATUS</th>
+                    <th>ACTION</th>
+                  </tr>
+                </thead>
+                <tbody id="documentsTable">
+                  <tr>
+                    <td colspan="5" class="table-empty">Loading documents...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- COMPLAINTS -->
+        <section class="page-section" id="section-complaints">
+
+          <div class="section-intro">
+            <div class="section-kicker">PATIENT SAFETY</div>
+            <h2>Patient Complaints</h2>
+            <p>Review reported healthcare issues and manage their current status.</p>
+          </div>
+
+          <div class="filter-panel panel">
+            <div class="filter-group">
+              <label for="complaintStatusFilter">Complaint Status</label>
+              <select id="complaintStatusFilter">
+                <option value="all">All Complaints</option>
+                <option value="Pending">Pending</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+
+            <button class="outline-button" id="refreshComplaints">↻ Refresh</button>
+          </div>
+
+          <div class="panel table-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Reported Issues</h3>
+                <p>Patient-submitted complaints</p>
+              </div>
+              <span class="result-count" id="complaintResultCount">0 records</span>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>REFERENCE</th>
+                    <th>CATEGORY</th>
+                    <th>DESCRIPTION</th>
+                    <th>DATE</th>
+                    <th>STATUS</th>
+                    <th>ACTION</th>
+                  </tr>
+                </thead>
+                <tbody id="complaintsTable">
+                  <tr>
+                    <td colspan="6" class="table-empty">Loading complaints...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="page-section" id="section-analytics">
+
+          <div class="section-intro">
+            <div class="section-kicker">PERFORMANCE OVERVIEW</div>
+            <h2>Dashboard Analytics</h2>
+            <p>Understand document verification and patient safety activity.</p>
+          </div>
+
+          <div class="analytics-grid">
+            <div class="panel analytics-card">
+              <div class="analytics-icon teal">▤</div>
+              <small>Total Documents</small>
+              <strong id="analyticsTotal">0</strong>
+              <p>Documents submitted</p>
+            </div>
+
+            <div class="panel analytics-card">
+              <div class="analytics-icon amber">◷</div>
+              <small>Pending Reviews</small>
+              <strong id="analyticsPending">0</strong>
+              <p>Awaiting doctor review</p>
+            </div>
+
+            <div class="panel analytics-card">
+              <div class="analytics-icon green">✓</div>
+              <small>Verified</small>
+              <strong id="analyticsVerified">0</strong>
+              <p>Successfully approved</p>
+            </div>
+
+            <div class="panel analytics-card">
+              <div class="analytics-icon blue">⚑</div>
+              <small>Total Complaints</small>
+              <strong id="analyticsComplaints">0</strong>
+              <p>Patient reports received</p>
+            </div>
+          </div>
+
+          <div class="panel chart-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Document Status Distribution</h3>
+                <p>Based on documents returned by the backend</p>
+              </div>
+            </div>
+
+            <div class="chart-area">
+              <div class="chart-row">
+                <span>Verified</span>
+                <div class="chart-track">
+                  <div class="chart-fill verified-fill" id="verifiedBar"></div>
+                </div>
+                <strong id="verifiedPercent">0%</strong>
+              </div>
+
+              <div class="chart-row">
+                <span>Pending</span>
+                <div class="chart-track">
+                  <div class="chart-fill pending-fill" id="pendingBar"></div>
+                </div>
+                <strong id="pendingPercent">0%</strong>
+              </div>
+
+              <div class="chart-row">
+                <span>Rejected</span>
+                <div class="chart-track">
+                  <div class="chart-fill rejected-fill" id="rejectedBar"></div>
+                </div>
+                <strong id="rejectedPercent">0%</strong>
+              </div>
+
+              <div class="chart-row">
+                <span>More Info</span>
+                <div class="chart-track">
+                  <div class="chart-fill info-fill" id="infoBar"></div>
+                </div>
+                <strong id="infoPercent">0%</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel analytics-disclaimer">
+            <strong>Analytics information</strong>
+            <p>These statistics are calculated from the records returned by your existing backend. They are operational summaries, not an automated fraud-detection score.</p>
+          </div>
+
+        </section>
+
+        <!-- PROFILE -->
+        <section class="page-section" id="section-profile">
+
+          <div class="section-intro">
+            <div class="section-kicker">ACCOUNT INFORMATION</div>
+            <h2>Doctor Profile</h2>
+            <p>Your HealthGuard doctor account information.</p>
+          </div>
+
+          <div class="panel profile-panel">
+            <div class="profile-banner">
+              <div class="profile-large-avatar" id="profileAvatar">D</div>
+              <div>
+                <h3 id="profileName">Doctor</h3>
+                <p>HealthGuard Medical Professional</p>
+              </div>
+            </div>
+
+            <div class="profile-fields">
+              <div>
+                <small>Full Name</small>
+                <strong id="profileFullName">—</strong>
+              </div>
+
+              <div>
+                <small>Email Address</small>
+                <strong id="profileEmail">—</strong>
+              </div>
+
+              <div>
+                <small>Account Role</small>
+                <strong>Doctor</strong>
+              </div>
+
+              <div>
+                <small>Account Status</small>
+                <strong class="verified-text">● Authenticated</strong>
+              </div>
+            </div>
+
+            <div class="profile-note">
+              Profile information is displayed from the current login session.
+              Contact the system administrator if your account details need to be changed.
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- DOCUMENT REVIEW MODAL -->
+  <div class="modal-overlay hidden" id="documentModal">
+    <div class="modal-box">
+      <div class="modal-heading">
+        <div>
+          <div class="section-kicker">DOCUMENT REVIEW</div>
+          <h2>Review Patient Document</h2>
+        </div>
+        <button class="modal-close" data-close-modal="documentModal">×</button>
+      </div>
+
+      <div class="document-preview" id="documentPreview">
+        <div class="empty-state">Select a document to preview.</div>
+      </div>
+
+      <div class="document-modal-details">
+        <div>
+          <small>Document Type</small>
+          <strong id="modalDocumentType">—</strong>
+        </div>
+
+        <div>
+          <small>File Name</small>
+          <strong id="modalFileName">—</strong>
+        </div>
+
+        <div>
+          <small>Current Status</small>
+          <strong id="modalCurrentStatus">—</strong>
+        </div>
+      </div>
+
+      <form id="documentReviewForm">
+        <input type="hidden" id="reviewDocumentId">
+
+        <label for="reviewStatus">Verification Decision</label>
+        <select id="reviewStatus" required>
+          <option value="">Select decision</option>
+          <option value="Verified">Verify Document</option>
+          <option value="Rejected">Reject Document</option>
+          <option value="More Information Required">More Information Required</option>
+        </select>
+
+        <label for="reviewRemarks">Doctor Remarks</label>
+        <textarea id="reviewRemarks" rows="3" maxlength="1000" placeholder="Enter review remarks..."></textarea>
+
+        <p class="form-message" id="reviewMessage"></p>
+
+        <button type="submit" class="primary-button full-button" id="reviewSubmitButton">
+          Submit Review →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- COMPLAINT DETAIL MODAL -->
+  <div class="modal-overlay hidden" id="complaintModal">
+    <div class="modal-box">
+      <div class="modal-heading">
+        <div>
+          <div class="section-kicker">PATIENT SAFETY REPORT</div>
+          <h2>Complaint Details</h2>
+        </div>
+        <button class="modal-close" data-close-modal="complaintModal">×</button>
+      </div>
+
+      <div class="complaint-details">
+        <div>
+          <small>Reference Number</small>
+          <strong id="modalComplaintReference">—</strong>
+        </div>
+
+        <div>
+          <small>Category</small>
+          <strong id="modalComplaintCategory">—</strong>
+        </div>
+
+        <div>
+          <small>Submitted Date</small>
+          <strong id="modalComplaintDate">—</strong>
+        </div>
+
+        <div>
+          <small>Current Status</small>
+          <strong id="modalComplaintStatus">—</strong>
+        </div>
+      </div>
+
+      <div class="complaint-description">
+        <small>Patient Description</small>
+        <p id="modalComplaintDescription">—</p>
+      </div>
+
+      <form id="complaintUpdateForm">
+        <input type="hidden" id="reviewComplaintReference">
+
+        <label for="complaintNewStatus">Update Complaint Status</label>
+        <select id="complaintNewStatus" required>
+          <option value="">Select status</option>
+          <option value="Pending">Pending</option>
+          <option value="Under Review">Under Review</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+
+        <label for="complaintRemarks">Update Note</label>
+        <textarea id="complaintRemarks" rows="3" maxlength="1000" placeholder="Enter an update note..."></textarea>
+
+        <p class="form-message" id="complaintUpdateMessage"></p>
+
+        <button type="submit" class="primary-button full-button" id="complaintUpdateButton">
+          Update Complaint →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+</body>
+</html>

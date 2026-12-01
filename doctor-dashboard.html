@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthGuard | Doctor Dashboard</title>
+  <link rel="stylesheet" href="doctor-dashboard.css">
+  <script src="doctor-dashboard.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">H+</div>
+      <div>
+        <h2>HealthGuard</h2>
+        <small>DOCTOR PORTAL</small>
+      </div>
+    </div>
+
+    <nav>
+      <button class="nav-link active" data-section="overview">Overview</button>
+      <button class="nav-link" data-section="documents">Document Verification</button>
+      <button class="nav-link" data-section="complaints">Patient Complaints</button>
+      <button class="nav-link" data-section="analytics">Analytics</button>
+      <button class="nav-link" data-section="profile">Doctor Profile</button>
+    </nav>
+
+    <button id="logoutButton" class="logout-button">Log Out</button>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <h1>Doctor Dashboard</h1>
+        <p>Patient safety and document intelligence</p>
+      </div>
+      <div class="doctor-info">
+        <div class="avatar">DR</div>
+        <span id="doctorName">Doctor</span>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section id="overview" class="dashboard-section">
+      <div class="welcome">
+        <div>
+          <p class="eyebrow">HEALTHGUARD / OVERVIEW</p>
+          <h2>Welcome, Dr. <span id="welcomeName">Doctor</span></h2>
+          <p>Monitor patient documents and review submitted complaints.</p>
+        </div>
+        <button id="refreshButton" class="primary-button">↻ Refresh Data</button>
+      </div>
+
+      <div id="dashboardMessage" class="message" style="display:none"></div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span>Total Documents</span>
+          <strong id="totalDocuments">0</strong>
+          <small>All submitted documents</small>
+        </article>
+        <article class="stat-card">
+          <span>Pending Review</span>
+          <strong id="pendingDocuments">0</strong>
+          <small>Awaiting verification</small>
+        </article>
+        <article class="stat-card">
+          <span>Verified</span>
+          <strong id="verifiedDocuments">0</strong>
+          <small>Successfully verified</small>
+        </article>
+        <article class="stat-card">
+          <span>Rejected</span>
+          <strong id="rejectedDocuments">0</strong>
+          <small>Rejected documents</small>
+        </article>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Recent Patient Documents</h3>
+            <p>Latest uploaded documents</p>
+          </div>
+          <button class="text-button" data-section="documents">View All</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Document</th>
+                <th>Status</th>
+                <th>Uploaded</th>
+              </tr>
+            </thead>
+            <tbody id="recentDocumentsBody">
+              <tr><td colspan="4">Loading documents...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCUMENTS -->
+    <section id="documents" class="dashboard-section" style="display:none">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PATIENT RECORDS</p>
+          <h2>Document Verification</h2>
+          <p>Review submitted patient identity documents.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Document Type</th>
+                <th>Status</th>
+                <th>Uploaded</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="documentTableBody">
+              <tr><td colspan="5">Loading documents...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLAINTS -->
+    <section id="complaints" class="dashboard-section" style="display:none">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PATIENT SUPPORT</p>
+          <h2>Patient Complaints</h2>
+          <p>Review complaints submitted through HealthGuard.</p>
+        </div>
+      </div>
+
+      <div class="notice">
+        Complaint records are currently view-only in this dashboard.
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="complaintsTableBody">
+              <tr><td colspan="5">Loading complaints...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section id="analytics" class="dashboard-section" style="display:none">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PERFORMANCE</p>
+          <h2>Document Analytics</h2>
+          <p>Current document review distribution.</p>
+        </div>
+      </div>
+
+      <div class="panel analytics-panel">
+        <div class="analytics-row">
+          <div class="analytics-label">
+            <span>Pending</span>
+            <strong id="pendingPercentage">0%</strong>
+          </div>
+          <div class="progress"><div id="pendingBar" class="progress-fill pending-fill"></div></div>
+        </div>
+        <div class="analytics-row">
+          <div class="analytics-label">
+            <span>Verified</span>
+            <strong id="verifiedPercentage">0%</strong>
+          </div>
+          <div class="progress"><div id="verifiedBar" class="progress-fill verified-fill"></div></div>
+        </div>
+        <div class="analytics-row">
+          <div class="analytics-label">
+            <span>Rejected</span>
+            <strong id="rejectedPercentage">0%</strong>
+          </div>
+          <div class="progress"><div id="rejectedBar" class="progress-fill rejected-fill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="dashboard-section" style="display:none">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ACCOUNT</p>
+          <h2>Doctor Profile</h2>
+          <p>Your signed-in account information.</p>
+        </div>
+      </div>
+
+      <div class="panel profile-panel">
+        <div class="avatar large">DR</div>
+        <div>
+          <h3 id="profileName">Doctor</h3>
+          <p id="profileEmail">Email not available</p>
+          <span class="profile-tag">Verified Doctor Account</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- DOCUMENT REVIEW MODAL -->
+<div id="reviewModal" class="modal">
+  <div class="modal-card">
+    <div class="modal-heading">
+      <div>
+        <p class="eyebrow">DOCUMENT REVIEW</p>
+        <h2>Patient Document</h2>
+      </div>
+      <button id="closeModal" class="close-button" type="button">×</button>
+    </div>
+
+    <div id="documentInfo" class="document-info"></div>
+    <div id="documentPreview" class="document-preview"></div>
+    <div id="previewFallback" style="display:none"></div>
+
+    <label for="doctorRemarks">Doctor Remarks</label>
+    <textarea id="doctorRemarks" rows="3" placeholder="Enter review remarks..."></textarea>
+
+    <div id="reviewMessage" class="message" style="display:none"></div>
+
+    <div class="review-actions">
+      <button type="button" class="reject-button" data-review-status="Rejected">Reject</button>
+      <button type="button" class="more-button" data-review-status="More Information Required">Request Information</button>
+      <button type="button" class="approve-button" data-review-status="Verified">Verify Document</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

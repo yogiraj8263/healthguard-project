@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Dashboard | HealthGuard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="user-dashboard.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">H+</span>
+      <span>Health<span>Guard</span></span>
+    </a>
+
+    <div class="sidebar-label">PATIENT WORKSPACE</div>
+
+    <nav class="side-nav">
+      <button class="nav-item active" data-section="overview">
+        <span class="nav-icon">▦</span> Overview
+      </button>
+      <button class="nav-item" data-section="documents">
+        <span class="nav-icon">▤</span> My Documents
+      </button>
+      <button class="nav-item" data-section="reports">
+        <span class="nav-icon">⚑</span> Report an Issue
+      </button>
+      <button class="nav-item" data-section="tracking">
+        <span class="nav-icon">⌕</span> Case Tracking
+      </button>
+      <button class="nav-item" data-section="billchecker">
+        <span class="nav-icon">₹</span> Bill Checker
+      </button>
+      <button class="nav-item" data-section="profile">
+        <span class="nav-icon">♙</span> My Profile
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="help-card">
+        <span class="help-symbol">?</span>
+        <strong>Need assistance?</strong>
+        <p>Use the support section to learn how HealthGuard works.</p>
+        <button id="helpButton">View help</button>
+      </div>
+
+      <button class="logout-button" id="logoutButton">
+        <span>↪</span> Sign out
+      </button>
+      <div class="sidebar-footer">HealthGuard Patient Portal · Demo</div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-button" id="menuButton" aria-label="Toggle menu">☰</button>
+        <div>
+          <div class="breadcrumb">HealthGuard <span>/</span> Patient Portal</div>
+          <h1 id="pageTitle">Dashboard Overview</h1>
+        </div>
+      </div>
+
+      <div class="topbar-user">
+        <div class="user-avatar" id="topAvatar">P</div>
+        <div class="top-user-details">
+          <strong id="topUserName">Patient</strong>
+          <small>Patient Account</small>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-area">
+
+      <!-- OVERVIEW -->
+      <section class="page-section active" id="section-overview">
+        <div class="welcome-banner">
+          <div>
+            <span class="welcome-tag">PATIENT DASHBOARD</span>
+            <h2>Welcome back, <span id="welcomeName">Patient</span></h2>
+            <p>Manage your healthcare documents and stay updated on your safety reports.</p>
+          </div>
+          <div class="welcome-art">H+</div>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card">
+            <div class="stat-top"><span>Total Documents</span><span class="stat-icon teal">▤</span></div>
+            <strong id="totalDocuments">0</strong>
+            <small>Documents uploaded</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Pending Review</span><span class="stat-icon amber">◷</span></div>
+            <strong id="pendingDocuments">0</strong>
+            <small>Awaiting doctor review</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Verified</span><span class="stat-icon green">✓</span></div>
+            <strong id="verifiedDocuments">0</strong>
+            <small>Successfully reviewed</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>My Reports</span><span class="stat-icon blue">⚑</span></div>
+            <strong id="totalReports">0</strong>
+            <small>Saved on this browser</small>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel quick-panel">
+            <div class="panel-heading">
+              <div><h3>Quick actions</h3><p>Common patient activities</p></div>
+            </div>
+            <div class="quick-actions">
+              <button class="quick-action" data-go="documents">
+                <span class="quick-icon teal">▤</span>
+                <span><strong>Upload document</strong><small>Submit an identity document</small></span>
+                <b>→</b>
+              </button>
+              <button class="quick-action" data-go="reports">
+                <span class="quick-icon blue">⚑</span>
+                <span><strong>Report an issue</strong><small>Share a healthcare concern</small></span>
+                <b>→</b>
+              </button>
+              <button class="quick-action" data-go="tracking">
+                <span class="quick-icon purple">⌕</span>
+                <span><strong>Track a case</strong><small>Check your report status</small></span>
+                <b>→</b>
+              </button>
+              <button class="quick-action" data-go="billchecker">
+                <span class="quick-icon amber">₹</span>
+                <span><strong>Check a bill</strong><small>Review entered bill items</small></span>
+                <b>→</b>
+              </button>
+            </div>
+          </article>
+
+          <article class="panel status-panel">
+            <div class="panel-heading">
+              <div><h3>Document status</h3><p>Your latest submissions</p></div>
+              <button class="text-button" data-go="documents">View all</button>
+            </div>
+            <div id="overviewDocuments" class="mini-document-list">
+              <div class="empty-state">Your uploaded documents will appear here.</div>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel safety-note">
+          <div class="safety-note-icon">i</div>
+          <div>
+            <strong>Stay informed about your healthcare information</strong>
+            <p>Upload only documents you are authorized to share. HealthGuard is a college project prototype and does not replace official medical, billing or identity verification services.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- DOCUMENTS -->
+      <section class="page-section" id="section-documents">
+        <div class="section-intro">
+          <div>
+            <span class="section-kicker">DOCUMENT CENTRE</span>
+            <h2>My Documents</h2>
+            <p>Upload supported identity documents and follow their review status.</p>
+          </div>
+        </div>
+
+        <div class="document-layout">
+          <article class="panel upload-panel">
+            <div class="panel-heading">
+              <div><h3>Upload a document</h3><p>Supported formats: JPG, PNG and PDF · Maximum 5 MB</p></div>
+              <span class="panel-heading-icon">↑</span>
+            </div>
+
+            <form id="documentForm">
+              <label for="documentType">Document type</label>
+              <select id="documentType" required>
+                <option value="">Select document type</option>
+                <option value="PAN Card">PAN Card</option>
+                <option value="Aadhaar Card">Aadhaar Card</option>
+                <option value="Driving Licence">Driving Licence</option>
+                <option value="Voter ID">Voter ID</option>
+              </select>
+
+              <label for="documentFile">Choose document file</label>
+              <div class="file-drop" id="fileDrop">
+                <input type="file" id="documentFile" accept=".jpg,.jpeg,.png,.pdf" required>
+                <div class="file-drop-content">
+                  <span class="upload-cloud">↑</span>
+                  <strong>Choose a file to upload</strong>
+                  <small>JPG, PNG or PDF · Up to 5 MB</small>
+                  <span class="file-name" id="selectedFileName">No file selected</span>
+                </div>
+              </div>
+
+              <div class="privacy-hint">Your uploaded document is stored in the backend's private upload folder.</div>
+              <p class="form-message" id="documentMessage" aria-live="polite"></p>
+              <button type="submit" class="primary-button full-button" id="uploadButton">Upload Document <span>→</span></button>
+            </form>
+          </article>
+
+          <article class="panel document-info">
+            <div class="info-shield">✓</div>
+            <h3>Document review process</h3>
+            <p>After upload, your document will be available for authorized doctor review.</p>
+            <div class="process-step"><span>1</span><div><strong>Upload</strong><small>Select the document type and file.</small></div></div>
+            <div class="process-step"><span>2</span><div><strong>Under review</strong><small>Your submission starts with Pending status.</small></div></div>
+            <div class="process-step"><span>3</span><div><strong>Review result</strong><small>Check the doctor's status and remarks.</small></div></div>
+          </article>
+        </div>
+
+        <article class="panel table-panel">
+          <div class="panel-heading">
+            <div><h3>Uploaded documents</h3><p>Your document submission history</p></div>
+            <button class="outline-button" id="refreshDocuments">↻ Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Document</th><th>Uploaded</th><th>Status</th><th>Remarks</th><th>Action</th></tr></thead>
+              <tbody id="documentsTable">
+                <tr><td colspan="5" class="table-empty">Loading documents...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="page-section" id="section-reports">
+        <div class="section-intro">
+          <div>
+            <span class="section-kicker">PATIENT SAFETY</span>
+            <h2>Report an Issue</h2>
+            <p>Share a billing concern or patient safety incident.</p>
+          </div>
+        </div>
+
+        <div class="report-layout">
+          <article class="panel report-panel">
+            <div class="panel-heading">
+              <div><h3>New safety report</h3><p>Provide accurate details about the incident.</p></div>
+              <span class="panel-heading-icon">⚑</span>
+            </div>
+
+            <form id="reportForm">
+              <label for="reportCategory">Report category</label>
+              <select id="reportCategory" required>
+                <option value="">Select a category</option>
+                <option value="Duplicate billing">Duplicate billing</option>
+                <option value="Incorrect billing">Incorrect billing</option>
+                <option value="Medication error">Medication error</option>
+                <option value="Patient safety incident">Patient safety incident</option>
+                <option value="Wrong treatment information">Wrong treatment information</option>
+                <option value="Document issue">Document issue</option>
+                <option value="Other">Other</option>
+              </select>
+
+              <label for="reportDescription">Description</label>
+              <textarea id="reportDescription" rows="6" maxlength="3000" placeholder="Describe what happened, when it happened and any relevant details..." required></textarea>
+              <div class="character-count"><span id="descriptionCount">0</span>/3000 characters</div>
+
+              <label for="contactPreference">Preferred contact method</label>
+              <select id="contactPreference">
+                <option value="none">No contact preference</option>
+                <option value="email">Email</option>
+                <option value="phone">Phone</option>
+              </select>
+
+              <div class="privacy-hint">Avoid entering unnecessary personal or sensitive medical information in the description.</div>
+              <p class="form-message" id="reportMessage" aria-live="polite"></p>
+              <button type="submit" class="primary-button full-button" id="reportButton">Submit Report <span>→</span></button>
+            </form>
+          </article>
+
+          <aside class="panel report-side">
+            <div class="report-side-icon">i</div>
+            <h3>Before submitting</h3>
+            <p>Make sure your report contains enough information to understand the concern.</p>
+            <ul>
+              <li>Choose the closest matching category.</li>
+              <li>Describe the incident clearly.</li>
+              <li>Do not include passwords or unnecessary identity details.</li>
+              <li>Save the reference number after submission.</li>
+            </ul>
+            <div class="reference-tip"><strong>Important</strong><span>After successful submission, your case reference will be displayed. Keep it safe to track your case.</span></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TRACKING -->
+      <section class="page-section" id="section-tracking">
+        <div class="section-intro">
+          <div>
+            <span class="section-kicker">CASE MANAGEMENT</span>
+            <h2>Case Tracking</h2>
+            <p>Use your complaint reference number to check the latest status.</p>
+          </div>
+        </div>
+
+        <article class="panel tracking-search">
+          <div class="tracking-search-icon">⌕</div>
+          <h3>Track your report</h3>
+          <p>Enter the reference number received after submitting your report.</p>
+          <form id="trackingForm" class="tracking-form">
+            <input type="text" id="trackingReference" placeholder="Example: HG-A1B2C3D4E5" required>
+            <button type="submit" class="primary-button" id="trackButton">Track Case</button>
+          </form>
+          <p class="form-message" id="trackingMessage" aria-live="polite"></p>
+        </article>
+
+        <article class="panel tracking-result hidden" id="trackingResult">
+          <div class="panel-heading">
+            <div><h3>Case details</h3><p>Information returned by HealthGuard</p></div>
+            <span class="status-badge pending" id="trackingStatus">Pending</span>
+          </div>
+          <div class="case-details">
+            <div><small>Reference number</small><strong id="caseReference">—</strong></div>
+            <div><small>Category</small><strong id="caseCategory">—</strong></div>
+            <div><small>Submitted on</small><strong id="caseDate">—</strong></div>
+          </div>
+          <div class="case-description">
+            <small>Report description</small>
+            <p id="caseDescription">—</p>
+          </div>
+          <h4>Case history</h4>
+          <div id="caseHistory" class="case-history"></div>
+        </article>
+
+        <article class="panel saved-cases">
+          <div class="panel-heading">
+            <div><h3>References saved on this browser</h3><p>Quick access to references submitted from this browser.</p></div>
+          </div>
+          <div id="savedCasesList" class="saved-case-list">
+            <div class="empty-state">No saved case references yet.</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- BILL CHECKER -->
+      <section class="page-section" id="section-billchecker">
+        <div class="section-intro">
+          <div>
+            <span class="section-kicker">BILL INTELLIGENCE</span>
+            <h2>Healthcare Bill Checker</h2>
+            <p>Enter bill items and amounts to check totals and identify repeated item names.</p>
+          </div>
+        </div>
+
+        <article class="panel bill-panel">
+          <div class="panel-heading">
+            <div><h3>Review bill items</h3><p>This demo checker evaluates only the information entered below.</p></div>
+            <span class="panel-heading-icon">₹</span>
+          </div>
+
+          <div class="bill-table-wrap">
+            <div class="bill-row bill-header"><span>Item / Service</span><span>Amount (₹)</span><span></span></div>
+            <div id="billItems">
+              <div class="bill-row bill-entry">
+                <input type="text" class="bill-item-name" placeholder="e.g. Consultation">
+                <input type="number" class="bill-item-amount" min="0" step="0.01" placeholder="0.00">
+                <button type="button" class="remove-bill-item" aria-label="Remove item">×</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="add-item-button" id="addBillItem">+ Add another item</button>
+
+          <div class="bill-total">
+            <span>Entered bill total</span>
+            <strong id="billTotal">₹0.00</strong>
+          </div>
+
+          <button type="button" class="primary-button full-button" id="checkBillButton">Check Bill Entries</button>
+
+          <div class="bill-result hidden" id="billResult" aria-live="polite">
+            <h3>Bill check result</h3>
+            <div id="billResultContent"></div>
+          </div>
+
+          <p class="bill-disclaimer">This is a basic duplicate-name and total calculation demo. It does not verify actual hospital charges, medical necessity, insurance coverage or fraud.</p>
+        </article>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="page-section" id="section-profile">
+        <div class="section-intro">
+          <div>
+            <span class="section-kicker">ACCOUNT SETTINGS</span>
+            <h2>My Profile</h2>
+            <p>View the patient account information returned during login.</p>
+          </div>
+        </div>
+
+        <article class="panel profile-panel">
+          <div class="profile-banner">
+            <div class="profile-large-avatar" id="profileAvatar">P</div>
+            <div><h3 id="profileName">Patient</h3><p>HealthGuard Patient Account</p></div>
+          </div>
+          <div class="profile-fields">
+            <div><small>Full name</small><strong id="profileFullName">—</strong></div>
+            <div><small>Email address</small><strong id="profileEmail">—</strong></div>
+            <div><small>Account role</small><strong>Patient</strong></div>
+            <div><small>Account status</small><strong class="verified-text">Logged in</strong></div>
+          </div>
+          <p class="profile-note">Profile editing is not available through the current backend API.</p>
+        </article>
+      </section>
+
+      <!-- HELP -->
+      <section class="page-section" id="section-help">
+        <div class="section-intro">
+          <div><span class="section-kicker">SUPPORT CENTRE</span><h2>Help & Information</h2><p>Quick guidance for using the patient portal.</p></div>
+        </div>
+        <article class="panel help-content">
+          <h3>How to use HealthGuard</h3>
+          <div class="help-row"><strong>How do I upload a document?</strong><p>Open My Documents, choose a document type, select a JPG, PNG or PDF file under 5 MB and submit it.</p></div>
+          <div class="help-row"><strong>How can I check document status?</strong><p>Visit My Documents. Your status may be Pending, Verified, Rejected or More Information Required.</p></div>
+          <div class="help-row"><strong>How do I track a complaint?</strong><p>Submit a report and save the reference number. Open Case Tracking and enter that reference.</p></div>
+          <div class="help-row"><strong>Does the bill checker confirm fraud?</strong><p>No. It only checks repeated item names and calculates the total of the entries you provide.</p></div>
+          <div class="help-row"><strong>Is this an official healthcare service?</strong><p>No. HealthGuard is a college project prototype and is not an official government, hospital or medical verification service.</p></div>
+        </article>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="user-dashboard.js"></script>
+</body>
+</html>
